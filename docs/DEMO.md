@@ -12,3 +12,16 @@ Lukas Brenner and all ten source PDFs are fictional. The date is fixed to 11 Dec
 8. **Optional transcription.** Use “Transcribe consultation” in the navigation. Confirm agreement, start, pause/resume, finish, review the simulated conversation with Dr. Wolff and save it under Heart health.
 
 For another demonstration, open Lukas's profile and choose “Start the demo again.” Browser and desktop copies use separate local storage.
+
+## Browser test harness (for AI-assisted QA)
+
+Headless Chrome 159 (chrome-headless-shell, user-space in ~/.local/browsers/)
+runs with CDP on port 9222; the pi `chrome-devtools` MCP server attaches via
+`--browserUrl http://127.0.0.1:9222`. Launch:
+
+    ~/.local/browsers/chrome-headless-shell/linux-*/chrome-headless-shell-linux64/chrome-headless-shell \
+      --headless --no-sandbox --disable-gpu --remote-debugging-port=9222 \
+      --user-data-dir=/tmp/chrome-demo-profile about:blank &
+
+Requires the `--no-sandbox` flag (unprivileged user namespaces are
+AppArmor-restricted on this image). pi needs `/reload` after mcp.json changes.
