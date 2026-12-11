@@ -5,6 +5,7 @@ import os
 import re
 
 from . import db, pdfout
+from .cache import CachingLLM
 from .config import Config
 from .current import current_medications, medication_changes
 from .facts import extract_facts
@@ -25,16 +26,26 @@ def run_pipeline(config: Config) -> dict:
     files = sorted(f for f in os.listdir(config.data_dir) if f.lower().endswith(".pdf"))
     pages_by_doc = {}
     registry, facts = [], []
-    llm, llm_mode = None, "deterministic rules"
+    llm, llm_mode, cache = None, "deterministic rules", None
     if config.use_llm:
         client = LemonadeClient(config.lemonade_base_url, config.model_name)
+        model = config.model_name
         if client.available():
             llm, llm_mode = client, "Lemonade (local)"
         elif config.cloud_base_url and config.cloud_model and config.cloud_api_key:
             cloud = OpenAICompatClient(config.cloud_base_url, config.cloud_model,
                                        api_key=config.cloud_api_key)
             if cloud.available():
-                llm, llm_mode = cloud, f"cloud fallback ({config.cloud_model})"
+                llm, llm_mode, model = cloud, f"cloud fallback ({config.cloud_model})", config.cloud_model
+        # Cache every model answer locally. With no endpoint reachable, cached
+        # answers from the local model are still used (works fully offline).
+        cache = CachingLLM(llm, model, config.cache_dir, enabled=config.use_cache)
+        if llm is None and cache.has_entries():
+            llm_mode = f"Lemonade (local, cached answers only: {model})"
+        if llm is not None or cache.has_entries():
+            llm = cache
+        else:
+            cache = None
 
     for filename in files:
         doc_id = _doc_id(filename)
@@ -79,4 +90,5 @@ def run_pipeline(config: Config) -> dict:
         "share": share, "patient": patient, "brief": brief,
         "outputs": outputs, "llm_used": llm is not None,
         "llm_mode": llm_mode, "pages_by_doc": pages_by_doc,
+        "cache": cache.stats() if cache else None,
     }

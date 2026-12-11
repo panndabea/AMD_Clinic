@@ -25,6 +25,7 @@ def main() -> int:
     ap.add_argument("--reference-date")
     ap.add_argument("--env", default=".env")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--no-cache", action="store_true", help="ignore the local LLM cache")
     ap.add_argument("--eval", action="store_true", help="evaluate against gold file")
     args = ap.parse_args()
 
@@ -32,6 +33,7 @@ def main() -> int:
         "DATA_DIR": args.data_dir, "RECIPE_PATH": args.recipe,
         "OUT_DIR": args.out, "REFERENCE_DATE": args.reference_date,
         "USE_LLM": "false" if args.no_llm else None,
+        "USE_CACHE": "false" if args.no_cache else None,
     })
 
     if not os.path.isdir(config.data_dir):
@@ -45,6 +47,9 @@ def main() -> int:
         mode += " (no LLM endpoint reachable — local rules in use)"
     print(f"AMD_Clinic pipeline [{mode}]")
     print(f"  documents: {len(result['registry'])}, facts: {len(result['facts'])}")
+    if result.get("cache"):
+        c = result["cache"]
+        print(f"  llm cache: {c['hits']} hit, {c['misses']} model call(s)  [{c['dir']}]")
     for k, path in result["outputs"].items():
         print(f"  {k:14s} {path}")
 
