@@ -78,7 +78,7 @@ AMD_Clinic/
 
 ## Run the current MedVault prototype
 
-The React/Electron interface is connected to the ten original synthetic PDFs, the prepared registry and facts in `data/gold/patient_01.json`, and the human-written cardiology recipe. **Model extraction, RAG and live transcription are not connected yet.** The app identifies the fixture as prepared sample data.
+The React/Electron interface is connected to the ten original synthetic PDFs, the prepared registry and facts in `data/gold/patient_01.json`, and the human-written cardiology recipe. **Model extraction is validated in `pipeline/` against the gold file; the UI still consumes the prepared-sample snapshot, and RAG/live transcription are not connected yet.**
 
 ```bash
 npm ci
@@ -103,22 +103,36 @@ npm run test:desktop         # with a build in dist/
 
 See [the demo walkthrough](docs/DEMO.md) and [knowledge-base integration](docs/KNOWLEDGE_BASE.md). All fonts and source PDFs are bundled locally.
 
-## Local model setup (next step)
+## Local model setup (validated)
 
-The following configuration is reserved for the next implementation step. Changing these variables does not activate inference in the current prototype.
+The extraction pipeline (`pipeline/`) runs fully on-device against
+[Lemonade Server](https://lemonade-server.ai) and is validated against
+`data/gold/patient_01.json` (registry 10/10 exact, fact recall 21/21, 100%
+sourced quotes, recipe check and share package match the expected outcome).
 
-1. Install and start [Lemonade Server](https://lemonade-server.ai) and load an instruct model.
-2. Copy the environment template and adjust it to your machine:
+1. Start the local stack (portable Lemonade, Vulkan iGPU backend, no sudo —
+   see [docs/LEMONADE.md](docs/LEMONADE.md)):
+   ```bash
+   scripts/lemonade.sh        # add --asr to also load Whisper-Small for ASR
+   ```
+2. Configure and run:
    ```bash
    cp .env.example .env
+   python3 pipeline/run.py            # brief + share package into ./out/
+   python3 pipeline/run.py --eval     # measure against the gold file
    ```
-   | Variable            | Meaning                                                                      |
-   | ------------------- | ---------------------------------------------------------------------------- |
-   | `DATA_DIR`          | Folder with the patient's documents                                          |
-   | `REFERENCE_DATE`    | "Today" for the demo, so date checks are reproducible                        |
-   | `LEMONADE_BASE_URL` | Lemonade endpoint (port depends on the Lemonade version, check your install) |
-   | `MODEL_NAME`        | Model loaded in Lemonade                                                     |
-3. Run the app _(instructions will follow once the pipeline and UI are merged)_.
+
+   | Variable            | Meaning (defaults in `.env.example` are the validated values)   |
+   | ------------------- | --------------------------------------------------------------- |
+   | `DATA_DIR`          | Folder with the patient's documents                             |
+   | `REFERENCE_DATE`    | "Today" for the demo, so date checks are reproducible           |
+   | `LEMONADE_BASE_URL` | Lemonade endpoint — port **13305** for current builds           |
+   | `MODEL_NAME`        | Model loaded in Lemonade — `Llama-3.2-1B-Instruct-GGUF`         |
+
+   Without a running server, the pipeline falls back to its deterministic
+   extractors (`--no-llm` forces this): same schema, same gold results.
+   The React/Electron UI still consumes the prepared-sample snapshot;
+   wiring the UI to these endpoints is the next step.
 
 ## Demo scenario
 

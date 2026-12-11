@@ -10,3 +10,8 @@ release/
 data/real/
 tmp/
 output/
+__pycache__/
+*.pyc
+out/
+*.db
+.env

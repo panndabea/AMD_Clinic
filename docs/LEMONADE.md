@@ -1,0 +1,77 @@
+# Lemonade Server — validated local setup (no sudo, works on slow links)
+
+This is the setup validated on the reference machine:
+
+| | |
+|---|---|
+| CPU | AMD Ryzen AI 9 HX PRO 370 (24 threads) |
+| iGPU | Radeon 890M (Strix) |
+| NPU | present (`/dev/accel/accel0`) but **not usable on Linux** — the `ryzenai-llm` recipe is Windows-only in Lemonade 2026.50.x |
+| OS | Ubuntu 26.04, no root access |
+| RAM | 30 GB |
+
+On Linux the fastest AMD path is therefore **llama.cpp on the iGPU via Vulkan**
+(RADV ships with Ubuntu, so no ROCm userspace install is needed).
+
+## Stack (what actually runs)
+
+| Endpoint | Model | Backend | Size |
+|---|---|---|---|
+| `/v1/chat/completions` | `Llama-3.2-1B-Instruct-GGUF` | `llamacpp:vulkan` (iGPU) | 0.8 GB |
+| `/v1/audio/transcriptions` (ASR) | `Whisper-Small` | `whispercpp:cpu` | 0.5 GB |
+| Server | Lemonade **embeddable** build | — | 10 MB |
+
+The embeddable build is a portable tarball (server + CLI, no installer, no
+sudo, no system Python dependencies). All downloads land in `~/.cache/lemonade`
+and resume if the connection drops.
+
+## Install (one-time)
+
+```sh
+mkdir -p ~/.local/lemonade && cd ~/.local/lemonade
+wget https://github.com/lemonade-sdk/lemonade/releases/download/v2026.50.10/lemonade-embeddable-2026.50.10-ubuntu-x64.tar.gz
+tar xzf lemonade-embeddable-2026.50.10-ubuntu-x64.tar.gz && rm lemonade-embeddable-*.tar.gz
+```
+
+## Start
+
+```sh
+scripts/lemonade.sh          # server + main model
+scripts/lemonade.sh --asr    # additionally pull/load Whisper-Small
+```
+
+The script is idempotent: it starts `lemond` (port **13305**), installs the
+`llamacpp:vulkan` backend, pulls and loads the model if needed, and prints the
+OpenAI-compatible endpoint (`http://localhost:13305/v1`).
+
+## Verify
+
+```sh
+# main model answers with valid JSON:
+curl -s http://localhost:13305/v1/chat/completions -H 'Content-Type: application/json' \
+  -d '{"model":"Llama-3.2-1B-Instruct-GGUF","messages":[{"role":"user","content":"Reply with exactly: {\"ok\": true}"}],"temperature":0}'
+```
+
+## Run the pipeline against it
+
+```sh
+cp .env.example .env
+python3 pipeline/run.py --eval     # extraction validated against data/gold
+python3 pipeline/run.py            # brief + share package into ./out/
+python3 pipeline/run.py --no-llm   # deterministic fallback, no server needed
+```
+
+If the server is unreachable, the pipeline automatically falls back to its
+deterministic extractors (same schema, same gold results).
+
+## Notes & troubleshooting
+
+- **NPU models on Linux**: `lemonade pull Llama-3.2-1B-Instruct-NPU` fails with
+  "Requires Windows" — expected. Use the GGUF + Vulkan path above.
+- **Full Web UI** (model gallery, chat): ships only with the apt/snap/Windows
+  packages. The embeddable build serves a status page at
+  <http://localhost:13305> and `./lemonade chat` gives a terminal REPL.
+- **ROCm**: not needed; `llamacpp:vulkan` was faster to set up without root.
+  A `llamacpp:rocm` backend exists if you ever install ROCm userspace.
+- **Slow connections**: pull models one at a time; the downloader resumes.
+- Logs: `~/.local/lemonade/server.log`; `./lemonade logs` opens the log viewer.
