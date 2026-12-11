@@ -32,6 +32,7 @@ class Config:
     cloud_api_key: str = ""
     cache_dir: str = ".cache/llm"
     use_cache: bool = True
+    embeddings_model: str = ""
 
 
 def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config:
@@ -58,4 +59,5 @@ def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config
         cloud_api_key=get("CLOUD_API_KEY", ""),
         cache_dir=get("CACHE_DIR", ".cache/llm"),
         use_cache=str(get("USE_CACHE", "true")).lower() != "false",
+        embeddings_model=get("EMBEDDINGS_MODEL", ""),
     )
