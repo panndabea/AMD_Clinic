@@ -2,7 +2,7 @@
 
 **A local AI agent that prepares your medical visit before anything leaves your computer.**
 
-Built at *Local Hack for Local AI* (Copernicus Berlin × AMD, December 2026). Runs fully on-device with [Lemonade](https://lemonade-server.ai) on AMD Ryzen AI hardware.
+Built at _Local Hack for Local AI_ (Copernicus Berlin × AMD, December 2026). Runs fully on-device with [Lemonade](https://lemonade-server.ai) on AMD Ryzen AI hardware.
 
 ---
 
@@ -76,20 +76,49 @@ AMD_Clinic/
 └── README.md
 ```
 
-## Getting started
+## Run the current MedVault prototype
+
+The React/Electron interface is connected to the ten original synthetic PDFs, the prepared registry and facts in `data/gold/patient_01.json`, and the human-written cardiology recipe. **Model extraction, RAG and live transcription are not connected yet.** The app identifies the fixture as prepared sample data.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open **http://127.0.0.1:5173**. Requires Node.js 22.12+ (tested with Node.js 24).
+
+For the desktop app, stop the development server and run `npm run desktop`. On macOS, `npm run package:mac` builds **release/MedVault.app**, which opens directly from Finder. The first desktop run downloads Electron if needed. The packaged app works without the development server.
+
+The home screen prepares Lukas's cardiology appointment. Health records show the original documents and quoted source facts. Transcription remains available as a clearly simulated flow in the navigation. Changes and imported files persist locally; the profile can reset the demo. Old Margaret demo records are kept separate from Lukas's data.
+
+The appointment folder contains a one-page brief, source notes, and exactly the selected original files. The list of excluded records stays in the UI and is not exported, so excluded sensitive document titles are not disclosed to the doctor.
+
+```bash
+npm test                    # deterministic checks against the gold outcomes
+npm run build
+npx playwright install chromium
+npm run test:e2e             # with npm run dev running
+npm run test:desktop         # with a build in dist/
+```
+
+See [the demo walkthrough](docs/DEMO.md) and [knowledge-base integration](docs/KNOWLEDGE_BASE.md). All fonts and source PDFs are bundled locally.
+
+## Local model setup (next step)
+
+The following configuration is reserved for the next implementation step. Changing these variables does not activate inference in the current prototype.
 
 1. Install and start [Lemonade Server](https://lemonade-server.ai) and load an instruct model.
 2. Copy the environment template and adjust it to your machine:
    ```bash
    cp .env.example .env
    ```
-   | Variable | Meaning |
-   |---|---|
-   | `DATA_DIR` | Folder with the patient's documents |
-   | `REFERENCE_DATE` | "Today" for the demo, so date checks are reproducible |
+   | Variable            | Meaning                                                                      |
+   | ------------------- | ---------------------------------------------------------------------------- |
+   | `DATA_DIR`          | Folder with the patient's documents                                          |
+   | `REFERENCE_DATE`    | "Today" for the demo, so date checks are reproducible                        |
    | `LEMONADE_BASE_URL` | Lemonade endpoint (port depends on the Lemonade version, check your install) |
-   | `MODEL_NAME` | Model loaded in Lemonade |
-3. Run the app *(instructions will follow once the pipeline and UI are merged)*.
+   | `MODEL_NAME`        | Model loaded in Lemonade                                                     |
+3. Run the app _(instructions will follow once the pipeline and UI are merged)_.
 
 ## Demo scenario
 
@@ -121,4 +150,4 @@ AMD_Clinic is a hackathon prototype. It is not a medical device and does not pro
 
 ## Team
 
-*Add names and roles here.*
+_Add names and roles here._

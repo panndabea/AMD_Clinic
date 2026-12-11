@@ -1,0 +1,42 @@
+{
+  "name": "medvault",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "desktop": "node scripts/desktop.mjs",
+    "desktop:preview": "electron .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:desktop": "node scripts/smoke-desktop.mjs",
+    "package:mac": "npm run build && node scripts/package-mac.mjs",
+    "format": "prettier --write src tests scripts electron *.ts *.json *.html README.md docs/DEMO.md",
+    "knowledge:sync": "node scripts/sync-knowledge-base.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "electron": "^45.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vitest": "^5.1.2"
+  }
+}
