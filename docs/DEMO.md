@@ -25,3 +25,16 @@ runs with CDP on port 9222; the pi `chrome-devtools` MCP server attaches via
 
 Requires the `--no-sandbox` flag (unprivileged user namespaces are
 AppArmor-restricted on this image). pi needs `/reload` after mcp.json changes.
+
+## Visible browser for the live demo
+
+Full Chrome (Google Chrome for Testing 159, user-space in ~/.local/browsers/)
+runs NON-headless, maximized, with CDP on port 9222 so the pi `chrome-devtools`
+MCP server can drive the same window the audience sees:
+
+    CHROME=$(find ~/.local/browsers/chrome -maxdepth 5 -name chrome -type f | head -1)
+    "$CHROME" --no-sandbox --disable-gpu --remote-debugging-port=9222 \
+      --user-data-dir=/tmp/chrome-demo-profile --start-maximized \
+      http://localhost:5173 &
+
+Everything else identical to the headless harness above.
