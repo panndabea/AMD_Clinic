@@ -1,0 +1,354 @@
+{
+  "patient_id": "patient_01",
+  "registry": [
+    {
+      "doc_id": "D01",
+      "file": "D01_referral_cardiology_2026-11-28.pdf",
+      "doc_type": "referral",
+      "date": "2026-11-28",
+      "issuer": "Dr. med. Petra Wolff",
+      "specialty": "general_practice",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D02",
+      "file": "D02_discharge_letter_2025-02-10.pdf",
+      "doc_type": "discharge_letter",
+      "date": "2025-02-10",
+      "issuer": "Klinikum Spreeufer Berlin",
+      "specialty": "cardiology",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D03",
+      "file": "D03_ecg_report_2025-02-08.pdf",
+      "doc_type": "ecg_report",
+      "date": "2025-02-08",
+      "issuer": "Klinikum Spreeufer Berlin",
+      "specialty": "cardiology",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D04",
+      "file": "D04_lab_results_2026-10-20.pdf",
+      "doc_type": "lab_results",
+      "date": "2026-10-20",
+      "issuer": "Labor Berlin-Neukölln MVZ",
+      "specialty": "laboratory",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D05",
+      "file": "D05_lab_results_2025-06-03.pdf",
+      "doc_type": "lab_results",
+      "date": "2025-06-03",
+      "issuer": "Labor Berlin-Neukölln MVZ",
+      "specialty": "laboratory",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D06",
+      "file": "D06_prescription_2025-02-12.pdf",
+      "doc_type": "medication_plan",
+      "date": "2025-02-12",
+      "issuer": "Dr. med. Petra Wolff",
+      "specialty": "general_practice",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D07",
+      "file": "D07_prescription_2026-09-14.pdf",
+      "doc_type": "medication_plan",
+      "date": "2026-09-14",
+      "issuer": "Dr. med. Petra Wolff",
+      "specialty": "general_practice",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D08",
+      "file": "D08_allergy_pass_2009-05-19.pdf",
+      "doc_type": "allergy_pass",
+      "date": "2009-05-19",
+      "issuer": "Dr. med. Anke Vogt",
+      "specialty": "dermatology",
+      "sensitivity": "normal"
+    },
+    {
+      "doc_id": "D09",
+      "file": "D09_psychotherapy_summary_2026-07-02.pdf",
+      "doc_type": "therapy_report",
+      "date": "2026-07-02",
+      "issuer": "Mira Haas",
+      "specialty": "psychotherapy",
+      "sensitivity": "mental_health"
+    },
+    {
+      "doc_id": "D10",
+      "file": "D10_dermatology_report_2026-05-11.pdf",
+      "doc_type": "specialist_report",
+      "date": "2026-05-11",
+      "issuer": "Dr. med. Anke Vogt",
+      "specialty": "dermatology",
+      "sensitivity": "normal"
+    }
+  ],
+  "facts": [
+    {
+      "type": "visit_reason",
+      "value": "Recurrent palpitations for 6 weeks; chest tightness on exertion",
+      "doc_id": "D01",
+      "page": 1,
+      "quote": "Recurrent palpitations over the last 6 weeks and chest tightness on exertion",
+      "date": "2026-11-28"
+    },
+    {
+      "type": "diagnosis",
+      "value": "Paroxysmal atrial fibrillation (I48.0)",
+      "doc_id": "D02",
+      "page": 1,
+      "quote": "Paroxysmal atrial fibrillation, first diagnosis (I48.0)",
+      "date": "2025-02-10"
+    },
+    {
+      "type": "diagnosis",
+      "value": "Arterial hypertension (I10)",
+      "doc_id": "D02",
+      "page": 1,
+      "quote": "Arterial hypertension (I10)",
+      "date": "2025-02-10"
+    },
+    {
+      "type": "procedure",
+      "value": "Hospital admission for AF with rapid ventricular response, spontaneous conversion",
+      "doc_id": "D02",
+      "page": 1,
+      "quote": "Spontaneous conversion to sinus rhythm after rate control",
+      "date": "2025-02-10"
+    },
+    {
+      "type": "recommendation",
+      "value": "Outpatient echocardiography within 3 months",
+      "doc_id": "D02",
+      "page": 1,
+      "quote": "recommended as outpatient within 3 months",
+      "date": "2025-02-10"
+    },
+    {
+      "type": "ecg",
+      "value": "Sinus rhythm, HR 68, QTc 421 ms, no ischemia",
+      "doc_id": "D03",
+      "page": 1,
+      "quote": "Normal sinus rhythm, no signs of ischemia",
+      "date": "2025-02-08"
+    },
+    {
+      "type": "lab_value",
+      "value": "LDL cholesterol 142 mg/dl (H)",
+      "doc_id": "D04",
+      "page": 1,
+      "quote": "LDL cholesterol 142 mg/dl < 116 H",
+      "date": "2026-10-20",
+      "test": "LDL cholesterol",
+      "flag": "H"
+    },
+    {
+      "type": "lab_value",
+      "value": "Total cholesterol 221 mg/dl (H)",
+      "doc_id": "D04",
+      "page": 1,
+      "quote": "Total cholesterol 221 mg/dl < 200 H",
+      "date": "2026-10-20",
+      "test": "Total cholesterol",
+      "flag": "H"
+    },
+    {
+      "type": "lab_value",
+      "value": "Triglycerides 156 mg/dl (H)",
+      "doc_id": "D04",
+      "page": 1,
+      "quote": "Triglycerides 156 mg/dl < 150 H",
+      "date": "2026-10-20",
+      "test": "Triglycerides",
+      "flag": "H"
+    },
+    {
+      "type": "lab_value",
+      "value": "Creatinine 1.08 mg/dl",
+      "doc_id": "D04",
+      "page": 1,
+      "quote": "Creatinine 1.08 mg/dl 0.7 - 1.2",
+      "date": "2026-10-20",
+      "test": "Creatinine",
+      "flag": ""
+    },
+    {
+      "type": "lab_value",
+      "value": "eGFR 76 ml/min/1.73m2",
+      "doc_id": "D04",
+      "page": 1,
+      "quote": "eGFR (CKD-EPI) 76",
+      "date": "2026-10-20",
+      "test": "eGFR",
+      "flag": ""
+    },
+    {
+      "type": "lab_value",
+      "value": "LDL cholesterol 131 mg/dl (H)",
+      "doc_id": "D05",
+      "page": 1,
+      "quote": "LDL cholesterol 131 mg/dl < 116 H",
+      "date": "2025-06-03",
+      "test": "LDL cholesterol",
+      "flag": "H"
+    },
+    {
+      "type": "lab_value",
+      "value": "Creatinine 1.02 mg/dl",
+      "doc_id": "D05",
+      "page": 1,
+      "quote": "Creatinine 1.02 mg/dl",
+      "date": "2025-06-03",
+      "test": "Creatinine",
+      "flag": ""
+    },
+    {
+      "type": "medication",
+      "value": "Apixaban 5 mg 1-0-1",
+      "doc_id": "D06",
+      "page": 1,
+      "quote": "Apixaban 5 mg 1-0-1",
+      "date": "2025-02-12",
+      "drug": "Apixaban"
+    },
+    {
+      "type": "medication",
+      "value": "Bisoprolol 2.5 mg 1-0-0",
+      "doc_id": "D06",
+      "page": 1,
+      "quote": "Bisoprolol 2.5 mg 1-0-0",
+      "date": "2025-02-12",
+      "drug": "Bisoprolol"
+    },
+    {
+      "type": "medication",
+      "value": "Ramipril 5 mg 1-0-0",
+      "doc_id": "D06",
+      "page": 1,
+      "quote": "Ramipril 5 mg 1-0-0",
+      "date": "2025-02-12",
+      "drug": "Ramipril"
+    },
+    {
+      "type": "medication",
+      "value": "Apixaban 5 mg 1-0-1",
+      "doc_id": "D07",
+      "page": 1,
+      "quote": "Apixaban 5 mg 1-0-1",
+      "date": "2026-09-14",
+      "drug": "Apixaban"
+    },
+    {
+      "type": "medication",
+      "value": "Bisoprolol 5 mg 1-0-0",
+      "doc_id": "D07",
+      "page": 1,
+      "quote": "Bisoprolol increased from 2.5 mg to 5 mg",
+      "date": "2026-09-14",
+      "drug": "Bisoprolol"
+    },
+    {
+      "type": "medication",
+      "value": "Ramipril 5 mg 1-0-0",
+      "doc_id": "D07",
+      "page": 1,
+      "quote": "Ramipril 5 mg 1-0-0",
+      "date": "2026-09-14",
+      "drug": "Ramipril"
+    },
+    {
+      "type": "medication",
+      "value": "Atorvastatin 20 mg 0-0-1",
+      "doc_id": "D07",
+      "page": 1,
+      "quote": "Atorvastatin 20 mg newly started",
+      "date": "2026-09-14",
+      "drug": "Atorvastatin"
+    },
+    {
+      "type": "allergy",
+      "value": "Penicillin - generalized rash",
+      "doc_id": "D08",
+      "page": 1,
+      "quote": "Penicillin (amoxicillin) Generalized maculopapular rash",
+      "date": "2009-05-19"
+    }
+  ],
+  "expected": {
+    "reference_date": "2026-12-11",
+    "visit": {
+      "type": "cardiology",
+      "date": "2026-12-18",
+      "doctor": "Dr. med. Jonas Albrecht"
+    },
+    "current_medication": [
+      "Apixaban 5 mg 1-0-1",
+      "Bisoprolol 5 mg 1-0-0",
+      "Ramipril 5 mg 1-0-0",
+      "Atorvastatin 20 mg 0-0-1"
+    ],
+    "recipe_check": {
+      "ecg": {
+        "status": "outdated",
+        "doc_id": "D03",
+        "age_months": 22,
+        "max_age_months": 12
+      },
+      "echocardiogram": {
+        "status": "missing",
+        "note": "Recommended in D02 (02/2025), no report found"
+      },
+      "lipid_panel": {
+        "status": "ok",
+        "doc_id": "D04"
+      },
+      "renal_function": {
+        "status": "ok",
+        "doc_id": "D04"
+      },
+      "current_medication": {
+        "status": "ok",
+        "doc_id": "D07"
+      },
+      "cardiology_letters": {
+        "status": "ok",
+        "doc_id": "D02"
+      }
+    },
+    "share_by_default": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D07",
+      "D08"
+    ],
+    "optional_history": [
+      "D05",
+      "D06"
+    ],
+    "excluded_sensitive": [
+      "D09"
+    ],
+    "not_relevant": [
+      "D10"
+    ],
+    "demo_moments": [
+      "Bisoprolol dose changed 2.5 -> 5 mg: current list must use D07, not D06",
+      "ECG 22 months old -> flagged outdated (recipe: 12 months)",
+      "Echocardiogram recommended in D02 but never done -> flagged missing",
+      "LDL rising 131 -> 142 across D05/D04 (shown as reported, no interpretation)",
+      "Psychotherapy note D09 excluded by default; patient can opt in",
+      "Penicillin allergy from a 2009 document still included (allergies never expire)"
+    ]
+  }
+}
