@@ -1,6 +1,6 @@
 const { app, BrowserWindow, session } = require("electron");
 const path = require("node:path");
-app.setName("MedVault");
+app.setName("Doctor Zhivago");
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -8,7 +8,7 @@ function createWindow() {
     height: 980,
     minWidth: 560,
     minHeight: 680,
-    title: "MedVault",
+    title: "Doctor Zhivago",
     backgroundColor: "#f7f7f2",
     webPreferences: {
       contextIsolation: true,

@@ -1,10 +1,10 @@
 > Archived notes for the original Margaret prototype. Superseded by the Lukas knowledge-base integration; see the current README and docs/DEMO.md.
 
-# MedVault
+# Doctor Zhivago
 
 **Your health. Your history. Your hardware.**
 
-A local, English-language desktop prototype of a private personal health archive. Built from the [MedVault PRD](docs/PRD.md) for a fictional patient, Margaret Bennett.
+A local, English-language desktop prototype of a private personal health archive. Built from the [Doctor Zhivago PRD](docs/PRD.md) for a fictional patient, Margaret Bennett.
 
 ## Run
 
@@ -25,7 +25,7 @@ npm run desktop
 
 Stop the web development server first: both commands use port 5173. To open the compiled app, run `npm run build` followed by `npm run desktop:preview`.
 
-On macOS, `npm run package:mac` creates **release/MedVault.app**, which opens directly from Finder without a development server. The first desktop run or package build downloads Electron if its runtime is not installed yet.
+On macOS, `npm run package:mac` creates **release/Doctor Zhivago.app**, which opens directly from Finder without a development server. The first desktop run or package build downloads Electron if its runtime is not installed yet.
 
 ## What works
 

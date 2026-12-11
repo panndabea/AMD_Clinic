@@ -7,7 +7,7 @@ if (process.platform !== "darwin")
   throw new Error(
     "This packaging command builds the local macOS app. Use npm run desktop on other platforms.",
   );
-const destination = path.resolve("release/MedVault.app");
+const destination = path.resolve("release/Doctor Zhivago.app");
 await mkdir("release", { recursive: true });
 // Recreate only the generated app bundle; preserve framework-relative symlinks.
 await rm(destination, { recursive: true, force: true });
@@ -25,14 +25,14 @@ await writeFile(
   JSON.stringify({
     name: "medvault",
     version: "0.1.0",
-    productName: "MedVault",
+    productName: "Doctor Zhivago",
     main: "electron/main.cjs",
   }),
 );
 const plist = path.join(destination, "Contents/Info.plist");
 for (const [key, value] of Object.entries({
-  CFBundleDisplayName: "MedVault",
-  CFBundleName: "MedVault",
+  CFBundleDisplayName: "Doctor Zhivago",
+  CFBundleName: "Doctor Zhivago",
   CFBundleIdentifier: "local.medvault.prototype",
   CFBundleShortVersionString: "0.1.0",
 })) {

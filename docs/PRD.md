@@ -1,4 +1,4 @@
-# MedVault — Product Requirements Document
+# Doctor Zhivago — Product Requirements Document
 
 **Version:** 0.1 · Hackathon Prototype  
 **Platform:** Local desktop application  
@@ -12,7 +12,7 @@
 
 **Your health. Your history. Your hardware.**
 
-MedVault is a private, AI-powered personal health archive that transforms medical conversations and scattered documents into an organized, understandable medical history.
+Doctor Zhivago is a private, AI-powered personal health archive that transforms medical conversations and scattered documents into an organized, understandable medical history.
 
 Patients can revisit previous consultations, find relevant medical documents, identify missing records and prepare for their next doctor's appointment.
 
@@ -26,7 +26,7 @@ For older patients in particular, remembering, organizing and retrieving this in
 
 When visiting a new doctor, patients may struggle to explain their medical history or provide the relevant documents.
 
-MedVault brings this information together in one accessible place.
+Doctor Zhivago brings this information together in one accessible place.
 
 ## 3. Design Philosophy
 
@@ -76,9 +76,9 @@ The application should feel like a beautifully designed personal health folder r
 
 **Open → Transcribe → Review → Organize → Share**
 
-A patient opens MedVault alongside an existing video consultation, starts transcription with everyone's agreement, reviews the generated information and saves it to their personal medical history.
+A patient opens Doctor Zhivago alongside an existing video consultation, starts transcription with everyone's agreement, reviews the generated information and saves it to their personal medical history.
 
-MedVault automatically connects the conversation with existing documents and identifies referenced records that are not yet available.
+Doctor Zhivago automatically connects the conversation with existing documents and identifies referenced records that are not yet available.
 
 Later, the patient can prepare a package of relevant documents for another doctor.
 
@@ -123,7 +123,7 @@ Heading:
 
 Supporting text:
 
-*MedVault turns your conversation into text so you can read it again later.*
+*Doctor Zhivago turns your conversation into text so you can read it again later.*
 
 Explain the intended behavior:
 
@@ -170,7 +170,7 @@ The transcription view should also work as a compact window alongside an existin
 
 ### Screen 04 — Organizing Your Consultation
 
-**Purpose:** Create the signature visual moment of MedVault.
+**Purpose:** Create the signature visual moment of Doctor Zhivago.
 
 After transcription finishes, show a short, elegant animation illustrating how the conversation becomes structured information.
 
@@ -295,7 +295,7 @@ Supported prototype examples:
 - Laboratory results
 - Prescription documents
 
-After upload, MedVault suggests:
+After upload, Doctor Zhivago suggests:
 
 - Document title
 - Date
@@ -317,7 +317,7 @@ Heading:
 
 Ask the patient to select a health topic or describe the upcoming appointment in their own words.
 
-MedVault suggests relevant existing documents and consultation summaries.
+Doctor Zhivago suggests relevant existing documents and consultation summaries.
 
 Example:
 
@@ -448,7 +448,7 @@ The prototype should demonstrate these capabilities through a short, coherent jo
 
 ## 11. Product Positioning
 
-MedVault is not another medical chatbot, meeting recorder or digital filing cabinet.
+Doctor Zhivago is not another medical chatbot, meeting recorder or digital filing cabinet.
 
 It is a personal health archive that organizes itself, connects medical information and helps patients take their medical history wherever they need it.
 

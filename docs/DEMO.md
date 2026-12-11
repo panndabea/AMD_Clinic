@@ -1,4 +1,4 @@
-# MedVault: a three-minute cardiology demo
+# Doctor Zhivago: a three-minute cardiology demo
 
 Lukas Brenner and all ten source PDFs are fictional. The date is fixed to 11 December 2026, with a cardiology visit on 18 December at 09:30. The current interface uses prepared source facts; local models will be connected in the next step.
 

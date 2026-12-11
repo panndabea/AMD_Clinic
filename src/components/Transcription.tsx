@@ -28,7 +28,7 @@ export function Consent({
         description="Read your doctor's words again, whenever you need to."
       />
       <div className="consent-explanation">
-        <p>MedVault turns your consultation into text. In the full app:</p>
+        <p>Doctor Zhivago turns your consultation into text. In the full app:</p>
         <ul>
           <li>Audio is processed on your device.</li>
           <li>No audio or video recording is kept.</li>
