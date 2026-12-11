@@ -27,11 +27,10 @@ class Config:
     recipe_path: str
     out_dir: str
     use_llm: bool = True
-    cloud_base_url: str = ""
-    cloud_model: str = ""
-    cloud_api_key: str = ""
     cache_dir: str = ".cache/llm"
     use_cache: bool = True
+    embeddings_model: str = ""
+    embeddings_base_url: str = ""
 
 
 def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config:
@@ -53,9 +52,8 @@ def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config
         recipe_path=get("RECIPE_PATH", "recipes/cardiology.yaml"),
         out_dir=get("OUT_DIR", "./out"),
         use_llm=str(get("USE_LLM", "true")).lower() != "false",
-        cloud_base_url=get("CLOUD_BASE_URL", ""),
-        cloud_model=get("CLOUD_MODEL", ""),
-        cloud_api_key=get("CLOUD_API_KEY", ""),
         cache_dir=get("CACHE_DIR", ".cache/llm"),
         use_cache=str(get("USE_CACHE", "true")).lower() != "false",
+        embeddings_model=get("EMBEDDINGS_MODEL", ""),
+        embeddings_base_url=get("EMBEDDINGS_BASE_URL", ""),
     )

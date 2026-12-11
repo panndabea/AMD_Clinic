@@ -64,6 +64,29 @@ python3 pipeline/run.py --no-llm   # deterministic fallback, no server needed
 If the server is unreachable, the pipeline automatically falls back to its
 deterministic extractors (same schema, same gold results).
 
+## NPU (optional, needs ONE sudo line)
+
+The XDNA2 NPU is validated up to the last step without root:
+`amdxdna` in-tree driver, device ACLs grant the user access, XRT userspace
+extracted from Ubuntu packages (`~/.local/xrt`), FastFlowLM v1.0.15 installed
+(`~/.local/flm`, 57 MB, bundles its own NPU engine), `flm validate` shows
+8 columns, firmware 1.1.2.64 — all green.
+
+Serving is blocked only by the kernel memlock rlimit (FLM needs ~798 MB
+lockable, Ubuntu grants 8 MB). No user-space workaround exists (user
+namespaces are AppArmor-restricted on Ubuntu 26.04). One line for the admin:
+
+```sh
+sudo sh -c 'printf "* soft memlock unlimited\n* hard memlock unlimited\n" \
+  > /etc/security/limits.d/flm.conf'
+```
+
+…then log out/in once. After that: `cd ~/.local/flm && LD_LIBRARY_PATH=$PWD/lib:$HOME/.local/xrt/usr/lib/x86_64-linux-gnu ./flm validate`
+shows no error, and `flm serve <model>` runs LLM/ASR/embeddings on the NPU.
+
+Without this line, everything above runs on iGPU (Vulkan) and CPU — which is
+the default configuration of this repo.
+
 ## Notes & troubleshooting
 
 - **NPU models on Linux**: `lemonade pull Llama-3.2-1B-Instruct-NPU` fails with
