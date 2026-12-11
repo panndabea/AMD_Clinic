@@ -39,7 +39,7 @@ export function Logo({ small = false }: { small?: boolean }) {
         />
       </svg>
       <span>
-        MedVault<span className="brand-dot">.</span>
+        Doctor Zhivago<span className="brand-dot">.</span>
       </span>
     </span>
   );

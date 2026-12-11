@@ -5,7 +5,7 @@ import path from "node:path";
 const packaged = process.argv.includes("--packaged");
 const app = await _electron.launch({
   executablePath: packaged
-    ? path.resolve("release/MedVault.app/Contents/MacOS/Electron")
+    ? path.resolve("release/Doctor Zhivago.app/Contents/MacOS/Electron")
     : electron,
   args: packaged ? [] : ["."],
 });

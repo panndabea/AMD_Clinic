@@ -1,6 +1,6 @@
 # Knowledge-base integration
 
-The interface uses the synthetic Lukas Brenner scenario added in upstream commit `166cc41`. The original PDFs, gold data and YAML recipe remain unchanged. The earlier MedVault interface and simplified navigation are retained.
+The interface uses the synthetic Lukas Brenner scenario added in upstream commit `166cc41`. The original PDFs, gold data and YAML recipe remain unchanged. The earlier Doctor Zhivago interface and simplified navigation are retained.
 
 ## Data and inference boundary
 

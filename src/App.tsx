@@ -224,7 +224,7 @@ export default function App() {
         <button
           className="brand-button"
           onClick={() => navigate("home")}
-          aria-label="MedVault home"
+          aria-label="Doctor Zhivago home"
         >
           <Logo />
         </button>
@@ -433,12 +433,12 @@ export default function App() {
       )}
       {modal?.type === "about" && (
         <Modal
-          title="A little help with MedVault"
+          title="A little help with Doctor Zhivago"
           onClose={() => setModal(null)}
         >
           <div className="help-content">
             <p>
-              MedVault brings your consultations and medical documents together
+              Doctor Zhivago brings your consultations and medical documents together
               in a personal health archive.
             </p>
             <ol>
@@ -478,7 +478,7 @@ export default function App() {
           <div className="profile-dialog">
             <span className="avatar large-avatar">LB</span>
             <h3>Lukas Brenner</h3>
-            <p>A fictional patient profile for the MedVault demonstration.</p>
+            <p>A fictional patient profile for the Doctor Zhivago demonstration.</p>
             <div className="inline-notice">
               <LockKeyhole size={21} />
               <p>

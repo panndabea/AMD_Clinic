@@ -82,7 +82,7 @@ test("cardiology knowledge, source quotes, original PDFs and a one-page brief", 
     page.getByText("Bisoprolol 5 mg 1-0-0", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Review selected documents" }).click();
-  const zip = await saveFolder(page, "MedVault-Cardiology-Folder");
+  const zip = await saveFolder(page, "Doctor-Zhivago-Cardiology-Folder");
   expect(Object.keys(zip.files)).toHaveLength(8);
   const sources = JSON.parse(
     await zip.file("source-notes.json")!.async("string"),

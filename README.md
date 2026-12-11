@@ -76,7 +76,7 @@ AMD_Clinic/
 └── README.md
 ```
 
-## Run the current MedVault prototype
+## Run the current Doctor Zhivago prototype
 
 The React/Electron interface is connected to the ten original synthetic PDFs, the prepared registry and facts in `data/gold/patient_01.json`, and the human-written cardiology recipe. **Model extraction is validated in `pipeline/` against the gold file; the UI still consumes the prepared-sample snapshot, and RAG/live transcription are not connected yet.**
 
@@ -87,7 +87,7 @@ npm run dev
 
 Open **http://127.0.0.1:5173**. Requires Node.js 22.12+ (tested with Node.js 24).
 
-For the desktop app, stop the development server and run `npm run desktop`. On macOS, `npm run package:mac` builds **release/MedVault.app**, which opens directly from Finder. The first desktop run downloads Electron if needed. The packaged app works without the development server.
+For the desktop app, stop the development server and run `npm run desktop`. On macOS, `npm run package:mac` builds **release/Doctor Zhivago.app**, which opens directly from Finder. The first desktop run downloads Electron if needed. The packaged app works without the development server.
 
 The home screen prepares Lukas's cardiology appointment. Health records show the original documents and quoted source facts. Transcription remains available as a clearly simulated flow in the navigation. Changes and imported files persist locally; the profile can reset the demo. Old Margaret demo records are kept separate from Lukas's data.
 

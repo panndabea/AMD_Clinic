@@ -190,7 +190,7 @@ export async function exportAppointment(
   const href = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = href;
-  link.download = "MedVault-Cardiology-Folder.zip";
+  link.download = "Doctor-Zhivago-Cardiology-Folder.zip";
   document.body.append(link);
   link.click();
   link.remove();
