@@ -30,6 +30,8 @@ class Config:
     cloud_base_url: str = ""
     cloud_model: str = ""
     cloud_api_key: str = ""
+    cache_dir: str = ".cache/llm"
+    use_cache: bool = True
 
 
 def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config:
@@ -54,4 +56,6 @@ def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config
         cloud_base_url=get("CLOUD_BASE_URL", ""),
         cloud_model=get("CLOUD_MODEL", ""),
         cloud_api_key=get("CLOUD_API_KEY", ""),
+        cache_dir=get("CACHE_DIR", ".cache/llm"),
+        use_cache=str(get("USE_CACHE", "true")).lower() != "false",
     )
