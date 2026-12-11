@@ -33,6 +33,7 @@ class Config:
     cache_dir: str = ".cache/llm"
     use_cache: bool = True
     embeddings_model: str = ""
+    embeddings_base_url: str = ""
 
 
 def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config:
@@ -60,4 +61,5 @@ def load_config(env_file: str = ".env", overrides: dict | None = None) -> Config
         cache_dir=get("CACHE_DIR", ".cache/llm"),
         use_cache=str(get("USE_CACHE", "true")).lower() != "false",
         embeddings_model=get("EMBEDDINGS_MODEL", ""),
+        embeddings_base_url=get("EMBEDDINGS_BASE_URL", ""),
     )

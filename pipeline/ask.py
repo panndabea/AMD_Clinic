@@ -46,7 +46,7 @@ def main() -> int:
     dense_mode = "off (BM25 only)"
     if not args.bm25_only:
         embeddings = EmbeddingIndex(
-            config.lemonade_base_url,
+            config.embeddings_base_url or config.lemonade_base_url,
             config.embeddings_model or "embeddinggemma-2-Q8_0",
             cache_path=os.path.join(config.out_dir, "embeddings_cache.json"))
         if embeddings.available():
