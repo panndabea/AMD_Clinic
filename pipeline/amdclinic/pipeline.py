@@ -9,7 +9,7 @@ from .cache import CachingLLM
 from .config import Config
 from .current import current_medications, medication_changes
 from .facts import extract_facts
-from .llm import LemonadeClient, OpenAICompatClient
+from .llm import LemonadeClient
 from .pdftext import collapse, extract_pages
 from .recipe import check_recipe, load_recipe
 from .registry import classify_document
@@ -32,11 +32,6 @@ def run_pipeline(config: Config) -> dict:
         model = config.model_name
         if client.available():
             llm, llm_mode = client, "Lemonade (local)"
-        elif config.cloud_base_url and config.cloud_model and config.cloud_api_key:
-            cloud = OpenAICompatClient(config.cloud_base_url, config.cloud_model,
-                                       api_key=config.cloud_api_key)
-            if cloud.available():
-                llm, llm_mode, model = cloud, f"cloud fallback ({config.cloud_model})", config.cloud_model
         # Cache every model answer locally. With no endpoint reachable, cached
         # answers from the local model are still used (works fully offline).
         cache = CachingLLM(llm, model, config.cache_dir, enabled=config.use_cache)

@@ -1,7 +1,6 @@
-"""Optional LLM clients (OpenAI-compatible API).
+"""Optional LLM client (OpenAI-compatible API).
 
-Priority: local Lemonade Server (fully on-device) -> optional cloud fallback
-(if CLOUD_* is configured) -> deterministic rule-based extractors.
+Used for the local Lemonade Server only — everything runs on this machine.
 """
 
 import json
@@ -19,19 +18,16 @@ def _strip_fences(text: str) -> str:
 
 
 class OpenAICompatClient:
-    """Minimal OpenAI-compatible chat client (works with Lemonade and clouds)."""
+    """Minimal OpenAI-compatible chat client for the local Lemonade Server."""
 
-    def __init__(self, base_url: str, model: str, api_key: str = "", timeout: int = 120):
+    def __init__(self, base_url: str, model: str, timeout: int = 120):
         self.base_url = base_url.rstrip("/")
         self.model = model
-        self.api_key = api_key
         self.timeout = timeout
 
     def available(self) -> bool:
         try:
             req = urllib.request.Request(self.base_url + "/models", method="GET")
-            if self.api_key:
-                req.add_header("Authorization", f"Bearer {self.api_key}")
             with urllib.request.urlopen(req, timeout=5) as r:
                 return r.status == 200
         except Exception:
@@ -51,10 +47,7 @@ class OpenAICompatClient:
             req = urllib.request.Request(
                 self.base_url + "/chat/completions",
                 data=body,
-                headers={
-                    "Content-Type": "application/json",
-                    **({"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}),
-                },
+                headers={"Content-Type": "application/json"},
                 method="POST",
             )
             try:
@@ -77,4 +70,4 @@ class LemonadeClient(OpenAICompatClient):
     """Local Lemonade Server (OpenAI-compatible, fully on-device)."""
 
     def __init__(self, base_url: str, model: str, timeout: int = 300):
-        super().__init__(base_url, model, api_key="", timeout=timeout)
+        super().__init__(base_url, model, timeout=timeout)
