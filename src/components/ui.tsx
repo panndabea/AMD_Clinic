@@ -35,7 +35,7 @@ export function Logo({ small = false }: { small?: boolean }) {
         <rect width="64" height="64" rx="18" fill="currentColor" />
         <path
           d="M31 33C18 33 16 24 16 16c10 0 17 4 17 15C33 18 42 17 49 17c0 11-4 17-16 17 14 0 16 8 16 15-12 0-17-5-17-15 0 12-8 15-16 15 0-11 5-16 15-16Z"
-          fill="#e4ead7"
+          fill="#dfff00"
         />
       </svg>
       <span>
