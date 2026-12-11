@@ -87,6 +87,27 @@ shows no error, and `flm serve <model>` runs LLM/ASR/embeddings on the NPU.
 Without this line, everything above runs on iGPU (Vulkan) and CPU — which is
 the default configuration of this repo.
 
+## Qwen4-35B (parked — needs the 21.76 GB n-gram table)
+
+Verified requirements for `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` (qwen4exp):
+
+- The model ships as shard 1 (**complete, 15.5 GB, incl. the 0.49 GB MTP
+  drafter layer**); the "second file" is the **n-gram table** — mandatory, it
+  carries `per_layer_token_embd.weight` (arch requires it; absence is fatal).
+- Minimum table: `ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf` (21.76 GB, resumable
+  `wget -c`). At runtime it is SSD-mmap'd and only needed rows are read —
+  near-zero RAM/VRAM cost.
+- `scripts/qwen4-server.sh` restores the split header (a local edit had set
+  `split.count=1`), links the table as shard 2, and serves with the in-model
+  MTP speculative drafter (`--spec-type draft-mtp` — vendor-tested, no
+  external draft needed; DFlash2 would require GGUF conversion first).
+- Memory: weights offload to the ~15 GB GTT pool (14.03 GB — right at the
+  edge); start at `-c 8192`, fallback ladder: lower `-ngl` → KV quant →
+  `--cpu-moe`.
+- The user-side `model.safetensors` (395 MB) is a DFlash2 drafter; usable only
+  after `convert_hf_to_gguf.py --target-model-dir <Qwen4 HF checkout>`
+  conversion, and never combined with `draft-mtp`.
+
 ## Notes & troubleshooting
 
 - **NPU models on Linux**: `lemonade pull Llama-3.2-1B-Instruct-NPU` fails with
