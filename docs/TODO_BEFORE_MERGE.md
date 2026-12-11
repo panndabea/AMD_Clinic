@@ -17,7 +17,7 @@
 - [x] `.env.example` — CLOUD block deleted
 - [x] `README.md` — no cloud-fallback wording (product-pitch mention kept)
 - [x] `docs/LEMONADE.md` — no cloud-fallback paragraph present
-- [ ] PR description — update "local-first, cloud fallback" wording to "local-first"
+- [x] PR description — PR #6 merged with local-first wording
 - [x] `git grep -inE "cloud|CLOUD_"` — only product-pitch/PRD mentions remain
 - [x] `python3 pipeline/run.py --eval` → OVERALL PASS
 - [x] `python3 pipeline/ask.py --bm25-only "LDL trend"` → correct docs

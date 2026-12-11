@@ -1,6 +1,6 @@
 # Doctor Zhivago: a three-minute cardiology demo
 
-Lukas Brenner and all ten source PDFs are fictional. The date is fixed to 11 December 2026, with a cardiology visit on 18 December at 09:30. The current interface uses prepared source facts; local models will be connected in the next step.
+Lukas Brenner and all ten source PDFs are fictional. The date is fixed to 11 December 2026, with a cardiology visit on 18 December at 09:30. The interface uses prepared source facts that mirror the gold-validated extraction pipeline (`python3 pipeline/run.py --eval` -> OVERALL PASS against `data/gold/patient_01.json`); the local models behind it run on this machine via `scripts/demo-up.sh`, and wiring the UI live to those endpoints is the next step.
 
 1. **Home.** Choose “Prepare for my appointment.”
 2. **Before your visit.** See the ECG flagged as 22 months old, against a 12-month checklist limit, and the missing heart ultrasound report. These are deterministic checks of the YAML recipe.

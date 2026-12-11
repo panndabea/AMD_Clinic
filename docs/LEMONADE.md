@@ -6,7 +6,7 @@ This is the setup validated on the reference machine:
 |---|---|
 | CPU | AMD Ryzen AI 9 HX PRO 370 (24 threads) |
 | iGPU | Radeon 890M (Strix) |
-| NPU | present (`/dev/accel/accel0`) but **not usable on Linux** — the `ryzenai-llm` recipe is Windows-only in Lemonade 2026.50.x |
+| NPU | present (`/dev/accel/accel0`) but Lemonade's NPU recipes (`ryzenai-llm`) are **Windows-only** — on Linux the NPU is reachable only via FastFlowLM (see NPU section below) |
 | OS | Ubuntu 26.04, no root access |
 | RAM | 30 GB |
 
@@ -86,6 +86,38 @@ shows no error, and `flm serve <model>` runs LLM/ASR/embeddings on the NPU.
 
 Without this line, everything above runs on iGPU (Vulkan) and CPU — which is
 the default configuration of this repo.
+
+## Qwen4-35B (parked — needs the 21.76 GB n-gram table)
+
+Serves on port 8022 via `scripts/qwen4-server.sh` (hard-gated: exits cleanly
+while the table is absent).
+
+Verified requirements for `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` (qwen4exp):
+
+- The model ships as shard 1 (**complete, 15.5 GB, incl. the 0.49 GB MTP
+  drafter layer**); the "second file" is the **n-gram table** — mandatory, it
+  carries `per_layer_token_embd.weight` (arch requires it; absence is fatal).
+- Minimum table: `ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf` (21.76 GB, resumable
+  `wget -c`). At runtime it is SSD-mmap'd and only needed rows are read —
+  near-zero RAM/VRAM cost.
+- `scripts/qwen4-server.sh` restores the split header (a local edit had set
+  `split.count=1`), links the table as shard 2, and serves with the in-model
+  MTP speculative drafter (`--spec-type draft-mtp` — vendor-tested, no
+  external draft needed; DFlash2 would require GGUF conversion first).
+- Memory: weights offload to the ~15 GB GTT pool (14.03 GB — right at the
+  edge); start at `-c 8192`, fallback ladder: lower `-ngl` → KV quant →
+  `--cpu-moe`.
+- The user-side `model.safetensors` (395 MB) is a DFlash2 drafter; usable only
+  after `convert_hf_to_gguf.py --target-model-dir <Qwen4 HF checkout>`
+  conversion, and never combined with `draft-mtp`.
+
+## Embeddings sidecar (port 8021)
+
+`scripts/embeddings-server.sh` runs a second, tiny llama-server
+(`--embedding --pooling mean`) with EmbeddingGemma 2 (768-dim) for the RAG
+dense scorer in `pipeline/ask.py`. CPU mode keeps the iGPU free for the LLM.
+Endpoint: `http://localhost:8021/v1` (`EMBEDDINGS_BASE_URL` / `EMBEDDINGS_MODEL`
+in `.env`). Chunk embeddings are cached in `out/embeddings_cache.json`.
 
 ## Notes & troubleshooting
 

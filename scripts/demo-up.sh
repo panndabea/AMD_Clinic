@@ -28,7 +28,7 @@ try:
 except Exception:
     sys.exit(1)
 "; then
-        nohup npx vite --host 127.0.0.1 > ~/.local/models/app-dev.log 2>&1 &
+        nohup npx vite --host 127.0.0.1 mkdir -p ~/.local/models && > ~/.local/models/app-dev.log 2>&1 &
         for i in $(seq 1 30); do
             python3 -c "
 import urllib.request, sys

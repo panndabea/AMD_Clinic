@@ -118,10 +118,9 @@ class EmbeddingIndex:
     Chunk embeddings are cached in out/embeddings_cache.json (local only)."""
 
     def __init__(self, base_url: str, model: str, cache_path: str = "",
-                 api_key: str = "", timeout: int = 300):
+                 timeout: int = 300):
         self.url = base_url.rstrip("/") + "/embeddings"
         self.model = model
-        self.api_key = api_key
         self.timeout = timeout
         self.cache_path = cache_path
         self.cache: dict = {}
@@ -139,9 +138,7 @@ class EmbeddingIndex:
     def _embed(self, texts: list[str]) -> list[list[float]]:
         body = json.dumps({"model": self.model, "input": texts}).encode()
         req = Request(self.url, data=body, method="POST",
-                      headers={"Content-Type": "application/json",
-                               **({"Authorization": f"Bearer {self.api_key}"}
-                                  if self.api_key else {})})
+                      headers={"Content-Type": "application/json"})
         with urlopen(req, timeout=self.timeout) as r:
             data = json.loads(r.read().decode())
         rows = sorted(data["data"], key=lambda e: e["index"])
