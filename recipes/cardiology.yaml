@@ -1,0 +1,28 @@
+# Visit recipe: cardiology follow-up. Written by hand, NOT by the model.
+visit_type: cardiology
+label: "Cardiology visit"
+required:
+  - id: ecg
+    doc_type: ecg_report
+    max_age_months: 12
+  - id: echocardiogram
+    doc_type: echo_report
+    max_age_months: 24
+  - id: lipid_panel
+    doc_type: lab_results
+    must_contain_test: "LDL cholesterol"
+    max_age_months: 6
+  - id: renal_function
+    doc_type: lab_results
+    must_contain_test: "Creatinine"
+    max_age_months: 6
+  - id: current_medication
+    doc_type: medication_plan
+    max_age_months: 6
+  - id: cardiology_letters
+    doc_type: discharge_letter
+    specialty: cardiology
+    max_age_months: null   # any age
+always_include_facts: [medication, allergy]
+relevant_specialties: [cardiology, general_practice, laboratory]
+exclude_by_default_sensitivity: [mental_health, sexual_health, genetic]
